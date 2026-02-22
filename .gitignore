@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+eggs/
+*.egg-info/
+*.egg
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+.env.local
+
+# MLflow & Experiments
+mlruns/
+mlartifacts/
+mlflow.db
+artifacts/
+
+# IDE
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files
+data/CMAPSSData.zip
+data/train_*.txt
+data/test_FD002.txt
+data/test_FD003.txt
+data/test_FD004.txt
+data/*.pdf
+
+# Notebooks (optional - for development only)
+notebooks/
+
+# Secrets
+secrets/
+.streamlit/secrets.toml
+
+# Logs
+*.log
+logs/
