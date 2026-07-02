@@ -1,12 +1,9 @@
 # ✈️ RUL Prediction - NASA C-MAPSS
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://your-app.streamlit.app)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A machine learning system for predicting the **Remaining Useful Life (RUL)** of aircraft turbofan engines using the NASA C-MAPSS dataset.
-
-![Status](https://img.shields.io/badge/Status-Production%20Ready-green)
+A machine learning system for predicting the **Remaining Useful Life (RUL)** of aircraft turbofan engines using the NASA C-MAPSS dataset, served through a REST API and an interactive dashboard.
 
 ## 🎯 Problem Statement
 
@@ -18,9 +15,9 @@ Predicting when an aircraft engine will fail is critical for:
 ## 🚀 Features
 
 - **Real-time RUL Prediction** - Input sensor readings, get instant predictions
-- **Interactive Dashboard** - Explore sensor data and engine health
-- **REST API** - Production-ready FastAPI backend
-- **MLflow Integration** - Full experiment tracking and model versioning
+- **Interactive Dashboard** - Explore sensor data and engine health with Streamlit
+- **REST API** - FastAPI backend serving the trained model
+- **Dockerized** - One-command build and run
 
 ## 📊 Model Performance
 
@@ -30,10 +27,11 @@ Predicting when an aircraft engine will fail is critical for:
 | R² Score | 0.78 |
 | Model | XGBoost Regressor |
 
+Evaluated on a 20% validation split (split by engine unit, not by row, to avoid leakage).
+
 ## 🛠️ Tech Stack
 
 - **ML/Data**: XGBoost, scikit-learn, Pandas, NumPy
-- **Experiment Tracking**: MLflow
 - **API**: FastAPI, Uvicorn
 - **Frontend**: Streamlit
 - **Visualization**: Matplotlib, Seaborn
@@ -46,11 +44,8 @@ Predicting when an aircraft engine will fail is critical for:
 │   ├── main.py            # FastAPI backend
 │   ├── engine_model.json  # Trained XGBoost model
 │   └── features.json      # Feature configuration
-├── notebooks/
-│   └── exploration.ipynb  # Data analysis & model development
 ├── data/
-│   └── [NASA C-MAPSS Dataset]
-├── artifacts/             # MLflow experiment artifacts
+│   └── test_FD001.txt     # NASA C-MAPSS test set (FD001)
 ├── Dockerfile
 └── requirements.txt
 ```
@@ -61,8 +56,8 @@ Predicting when an aircraft engine will fail is critical for:
 
 ```bash
 # Clone the repository
-git clone https://github.com/aezzahir/rul-prediction-nasa-cmapss.git
-cd rul-prediction-nasa-cmapss
+git clone https://github.com/aezzahir/Engine_Remaining_Useful_Life-prediction-nasa-cmapss.git
+cd Engine_Remaining_Useful_Life-prediction-nasa-cmapss
 
 # Create virtual environment
 python -m venv venv
@@ -148,8 +143,16 @@ The [NASA C-MAPSS dataset](https://www.nasa.gov/content/prognostics-center-of-ex
 
 1. **Data Preprocessing**: Handle missing values, normalize sensor readings
 2. **Feature Engineering**: Select top correlated features, create rolling statistics
-3. **Model Training**: XGBoost with hyperparameter tuning via MLflow
+3. **Model Training**: XGBoost with hyperparameter tuning
 4. **Evaluation**: RMSE and R² on 20% validation set (by engine, not by row)
+
+## 🗺️ Roadmap
+
+- [ ] Publish training pipeline (`train.py`) and EDA notebook for full reproducibility
+- [ ] Add the asymmetric NASA PHM scoring function alongside RMSE
+- [ ] Extend to FD002–FD004 subsets (multiple operating conditions and fault modes)
+- [ ] Deep learning baseline (LSTM) for comparison with XGBoost
+- [ ] Experiment tracking with MLflow
 
 ## 📜 License
 
@@ -161,4 +164,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📧 Contact
 
-**AEZZAHIR** - [LinkedIn](https://linkedin.com/aezzahir) | [GitHub](https://github.com/aezzahir)
+**AEZZAHIR** - [GitHub](https://github.com/aezzahir)
